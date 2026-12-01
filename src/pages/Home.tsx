@@ -9,6 +9,9 @@ import heroBg from '../assets/hero-bg.jpg'
 import { CASE_STUDIES, CLIENTS, CONTACT, HOME_SERVICES, STAGES, TESTIMONIALS, VALUES } from '../data'
 
 const WORDS = ['DIGITAL', 'CREATIVE', 'SCALABLE', 'SMARTER', 'INNOVATIVE', 'MEASURABLE']
+// Size the rotating word so the longest one fits the viewport (Montserrat caps run ~0.8em wide).
+const LONGEST = Math.max(...WORDS.map((w) => w.length))
+const HERO_SIZE = `min(9.5rem, calc(88vw / ${(LONGEST * 0.8).toFixed(2)}))`
 
 function Hero() {
   const lead = useLead()
@@ -39,7 +42,7 @@ function Hero() {
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-400" /> Software · Digital Marketing · Real Growth
         </motion.span>
         <h1 className="mt-6 select-none">
-          <span className="relative block h-[0.95em] overflow-hidden font-display text-[16vw] font-bold leading-[0.95] tracking-tighter lg:text-[13rem]" aria-label={word}>
+          <span className="relative block h-[1em] overflow-hidden font-display font-extrabold leading-none tracking-tight" style={{ fontSize: HERO_SIZE }} aria-label={word}>
             <AnimatePresence mode="popLayout">
               <motion.span key={word} className="flex justify-center" aria-hidden>
                 {word.split('').map((ch, k) => (
