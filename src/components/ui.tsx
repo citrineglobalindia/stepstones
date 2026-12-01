@@ -3,17 +3,13 @@ import { motion, useInView, useMotionValue, useSpring, useTransform, animate } f
 import { ChevronDown } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-export function Logo({ small = false }: { small?: boolean }) {
+export function Logo({ small = false, className = '' }: { small?: boolean; className?: string }) {
   return (
-    <Link to="/" className="group flex items-center gap-3" aria-label="Stepstones home">
-      <span className="relative grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-amber-400 to-amber-600 font-display text-lg font-bold text-ink-950 shadow-[0_0_30px_-5px_rgba(245,159,10,0.7)] transition-transform group-hover:rotate-[360deg] duration-700">
-        S
-      </span>
-      {!small && (
-        <span className="leading-tight">
-          <span className="block font-display text-lg font-bold text-white">Stepstones</span>
-          <span className="block text-[10px] uppercase tracking-[0.25em] text-slate-400">Technologies</span>
-        </span>
+    <Link to="/" className={`group flex shrink-0 items-center ${className}`} aria-label="StepStones Solutions home">
+      {small ? (
+        <img src="/brand/mark-256.png" alt="StepStones Solutions" className="h-10 w-10 object-contain transition-transform duration-700 group-hover:-rotate-6 group-hover:scale-110" />
+      ) : (
+        <img src="/brand/header-light.png" alt="StepStones Solutions" width={720} height={144} className="h-9 w-auto transition duration-500 group-hover:drop-shadow-[0_0_18px_rgba(46,230,192,0.45)] sm:h-11" />
       )}
     </Link>
   )
@@ -123,7 +119,7 @@ export function TiltCard({ children, className = '' }: { children: ReactNode; cl
   const my = useMotionValue(0.5)
   const rx = useSpring(useTransform(my, [0, 1], [8, -8]), { stiffness: 150, damping: 20 })
   const ry = useSpring(useTransform(mx, [0, 1], [-8, 8]), { stiffness: 150, damping: 20 })
-  const bg = useTransform([mx, my], ([x, y]) => `radial-gradient(500px circle at ${(x as number) * 100}% ${(y as number) * 100}%, rgba(245,159,10,0.15), transparent 40%)`)
+  const bg = useTransform([mx, my], ([x, y]) => `radial-gradient(500px circle at ${(x as number) * 100}% ${(y as number) * 100}%, rgba(14,165,233,0.15), transparent 40%)`)
   return (
     <motion.div
       ref={ref}
@@ -134,7 +130,7 @@ export function TiltCard({ children, className = '' }: { children: ReactNode; cl
         my.set((e.clientY - r.top) / r.height)
       }}
       onMouseLeave={() => { mx.set(0.5); my.set(0.5) }}
-      className={`group relative overflow-hidden card transition-colors hover:border-amber-500/40 ${className}`}
+      className={`group relative overflow-hidden card transition-colors hover:border-brand-500/40 ${className}`}
     >
       <motion.div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: bg }} />
       <div className="relative">{children}</div>
@@ -159,10 +155,10 @@ export function Accordion({ items }: { items: [string, string][] }) {
     <div className="space-y-3">
       {items.map(([q, a], i) => (
         <Reveal key={q} delay={i * 0.05} y={20}>
-          <div className={`card overflow-hidden transition-colors ${open === i ? 'border-amber-500/40' : ''}`}>
+          <div className={`card overflow-hidden transition-colors ${open === i ? 'border-brand-500/40' : ''}`}>
             <button onClick={() => setOpen(open === i ? null : i)} className="flex w-full items-center justify-between gap-4 p-5 text-left font-semibold text-white" aria-expanded={open === i}>
               {q}
-              <ChevronDown className={`h-5 w-5 shrink-0 text-amber-500 transition-transform ${open === i ? 'rotate-180' : ''}`} />
+              <ChevronDown className={`h-5 w-5 shrink-0 text-brand-500 transition-transform ${open === i ? 'rotate-180' : ''}`} />
             </button>
             <motion.div initial={false} animate={{ height: open === i ? 'auto' : 0, opacity: open === i ? 1 : 0 }} transition={{ duration: 0.35 }} className="overflow-hidden">
               <p className="px-5 pb-5 text-slate-400">{a}</p>
@@ -178,7 +174,7 @@ export function PageHero({ eyebrow, title, accent, text, children }: { eyebrow: 
   return (
     <section className="relative overflow-hidden pb-20 pt-40">
       <div className="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-      <div className="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-amber-500/20 blur-[120px]" />
+      <div className="absolute -top-40 left-1/2 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-brand-500/20 blur-[120px]" />
       <div className="container-x relative text-center">
         <Reveal y={20}><span className="eyebrow">{eyebrow}</span></Reveal>
         <h1 className="mx-auto mt-6 max-w-5xl text-5xl font-bold leading-[1.02] sm:text-6xl lg:text-7xl">
@@ -194,5 +190,5 @@ export function PageHero({ eyebrow, title, accent, text, children }: { eyebrow: 
 
 export function Initials({ name, className = '' }: { name: string; className?: string }) {
   const i = name.split(' ').map((p) => p[0]).join('').slice(0, 2)
-  return <span className={`grid place-items-center rounded-full bg-gradient-to-br from-amber-400 to-amber-700 font-display font-bold text-ink-950 ${className}`}>{i}</span>
+  return <span className={`grid place-items-center rounded-full bg-brand-gradient font-display font-bold text-white ${className}`}>{i}</span>
 }

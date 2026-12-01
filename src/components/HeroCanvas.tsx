@@ -26,10 +26,10 @@ export default function HeroCanvas() {
       for (let i = 0; i < lines; i++) {
         const p = i / lines
         const grad = ctx.createLinearGradient(0, 0, w, 0)
-        grad.addColorStop(0, 'rgba(245,159,10,0)')
-        grad.addColorStop(0.35, `rgba(251,191,36,${0.05 + p * 0.25})`)
-        grad.addColorStop(0.7, `rgba(234,124,12,${0.05 + p * 0.2})`)
-        grad.addColorStop(1, 'rgba(245,159,10,0)')
+        grad.addColorStop(0, 'rgba(14,165,233,0)')
+        grad.addColorStop(0.35, `rgba(46,230,192,${0.05 + p * 0.25})`)
+        grad.addColorStop(0.7, `rgba(36,83,255,${0.05 + p * 0.2})`)
+        grad.addColorStop(1, 'rgba(14,165,233,0)')
         ctx.strokeStyle = grad
         ctx.lineWidth = 1
         ctx.beginPath()
@@ -45,7 +45,7 @@ export default function HeroCanvas() {
       for (const pt of particles) {
         pt.y -= pt.s; if (pt.y < 0) pt.y = 1
         ctx.beginPath()
-        ctx.fillStyle = `rgba(251,191,36,${pt.o * (0.5 + 0.5 * Math.sin(t * 2 + pt.x * 10))})`
+        ctx.fillStyle = `rgba(46,230,192,${pt.o * (0.5 + 0.5 * Math.sin(t * 2 + pt.x * 10))})`
         ctx.arc(pt.x * w, pt.y * h, pt.r, 0, Math.PI * 2)
         ctx.fill()
       }

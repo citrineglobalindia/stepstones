@@ -4,11 +4,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: { 950: '#05080f', 900: '#080c16', 850: '#0b1120', 800: '#0f172a', 700: '#1a2335', 600: '#263047' },
-        amber: { 300: '#fcd34d', 400: '#fbbf24', 500: '#f59f0a', 600: '#ea7c0c' },
+        ink: { 950: '#030712', 900: '#060c1a', 850: '#0a1224', 800: '#0d182f', 700: '#16223d', 600: '#22304f' },
+        // From the StepStones logo: deep blue -> sky -> teal
+        brand: { 300: '#5ff0d2', 400: '#2ee6c0', 500: '#0ea5e9', 600: '#2453ff', 700: '#1a3fd6' },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'sans-serif'],
+        display: ['Montserrat', 'sans-serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       keyframes: {

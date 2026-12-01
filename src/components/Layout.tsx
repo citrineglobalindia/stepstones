@@ -53,18 +53,18 @@ function Preloader() {
     <AnimatePresence>
       {!done && (
         <motion.div className="fixed inset-0 z-[200] grid place-items-center bg-ink-900" exit={{ clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}>
-          <div className="absolute bottom-0 right-0 h-[600px] w-[600px] rounded-full bg-amber-600/10 blur-[120px]" />
+          <div className="absolute bottom-0 right-0 h-[600px] w-[600px] rounded-full bg-brand-400/10 blur-[120px]" /><div className="absolute left-0 top-0 h-[500px] w-[500px] rounded-full bg-brand-600/15 blur-[120px]" />
           <div className="relative flex flex-col items-center">
             <div className="relative grid h-36 w-36 place-items-center">
-              <div className="absolute inset-0 animate-spinslow rounded-full border border-amber-500/30">
-                <span className="absolute -right-1 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-amber-500 shadow-[0_0_12px_#f59f0a]" />
+              <div className="absolute inset-0 animate-spinslow rounded-full border border-brand-500/30">
+                <span className="absolute -right-1 top-1/2 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-brand-500 shadow-[0_0_12px_#0ea5e9]" />
               </div>
-              <div className="absolute inset-3 rounded-full border border-amber-500/10" />
-              <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', damping: 12 }} className="grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-amber-400 to-amber-600 font-display text-5xl font-bold text-ink-950 shadow-[0_0_60px_-10px_#f59f0a]">S</motion.div>
+              <div className="absolute inset-3 rounded-full border border-brand-500/10" />
+              <motion.img src="/brand/mark-256.png" alt="" initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', damping: 12 }} className="h-24 w-24 object-contain drop-shadow-[0_0_40px_rgba(14,165,233,0.6)]" />
             </div>
-            <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="mt-6 font-display text-3xl font-bold text-slate-300">Stepstones</motion.p>
+            <motion.img src="/brand/wordmark-light.png" alt="StepStones Solutions" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="mt-8 h-14 w-auto" />
             <div className="mt-20 h-0.5 w-48 overflow-hidden rounded bg-white/10">
-              <div className="h-full bg-gradient-to-r from-amber-400 to-amber-600" style={{ width: `${pct}%` }} />
+              <div className="bg-brand-gradient h-full" style={{ width: `${pct}%` }} />
             </div>
             <p className="mt-3 text-xs tabular-nums text-slate-500">{pct}%</p>
           </div>
@@ -85,13 +85,13 @@ function CursorGlow() {
     return () => window.removeEventListener('mousemove', m)
   }, [])
   useEffect(() => { x.set(pos.x); y.set(pos.y) }, [pos, x, y])
-  return <motion.div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[1] h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-500/[0.06] blur-[100px]" style={{ x, y }} />
+  return <motion.div aria-hidden className="pointer-events-none fixed left-0 top-0 z-[1] h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-500/[0.06] blur-[100px]" style={{ x, y }} />
 }
 
 function ScrollProgress() {
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
-  return <motion.div className="fixed inset-x-0 top-0 z-[70] h-[2px] origin-left bg-gradient-to-r from-amber-400 to-amber-600" style={{ scaleX }} />
+  return <motion.div className="bg-brand-gradient fixed inset-x-0 top-0 z-[70] h-[2px] origin-left" style={{ scaleX }} />
 }
 
 const NAV = [
@@ -129,7 +129,7 @@ function Navbar() {
         <ul className="hidden items-center gap-1 lg:flex">
           {NAV.map((n) => (
             <li key={n.label} className="relative" onMouseEnter={() => setDrop(n.label)} onMouseLeave={() => setDrop(null)}>
-              <NavLink to={n.to} end={n.to === '/'} className={({ isActive }) => `flex items-center gap-1 rounded-lg px-4 py-2 text-sm transition hover:text-amber-400 ${isActive ? 'text-amber-400' : 'text-slate-300'}`}>
+              <NavLink to={n.to} end={n.to === '/'} className={({ isActive }) => `flex items-center gap-1 rounded-lg px-4 py-2 text-sm transition hover:text-brand-400 ${isActive ? 'text-brand-400' : 'text-slate-300'}`}>
                 {n.label}
                 {n.children && <ChevronDown className={`h-3.5 w-3.5 transition-transform ${drop === n.label ? 'rotate-180' : ''}`} />}
               </NavLink>
@@ -138,7 +138,7 @@ function Navbar() {
                   <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }} transition={{ duration: 0.2 }} className="absolute left-0 top-full pt-2">
                     <div className="w-60 rounded-2xl border border-white/10 bg-ink-850/95 p-2 shadow-2xl backdrop-blur-xl">
                       {n.children.map((c) => (
-                        <Link key={c.to + c.label} to={c.to} className="group flex items-center justify-between rounded-xl px-4 py-2.5 text-sm text-slate-300 transition hover:bg-amber-500/10 hover:text-amber-400">
+                        <Link key={c.to + c.label} to={c.to} className="group flex items-center justify-between rounded-xl px-4 py-2.5 text-sm text-slate-300 transition hover:bg-brand-500/10 hover:text-brand-400">
                           {c.label}
                           <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition group-hover:opacity-100" />
                         </Link>
@@ -153,7 +153,7 @@ function Navbar() {
         <div className="flex items-center gap-3">
           <div className="hidden sm:block">
             <Magnetic>
-              <button onClick={() => lead.open()} className="rounded-xl border border-amber-500/70 px-5 py-2.5 text-sm font-semibold tracking-wide text-amber-400 transition hover:bg-amber-500 hover:text-ink-950">LET'S TALK</button>
+              <button onClick={() => lead.open()} className="btn-primary px-5 py-2.5 text-sm tracking-wide">LET'S TALK</button>
             </Magnetic>
           </div>
           <button className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 lg:hidden" onClick={() => setMobile(!mobile)} aria-label="Toggle menu" aria-expanded={mobile}>
@@ -167,10 +167,10 @@ function Navbar() {
             <div className="container-x max-h-[calc(100vh-72px)] space-y-1 overflow-y-auto pb-6">
               {NAV.map((n, i) => (
                 <motion.div key={n.label} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}>
-                  <NavLink to={n.to} end={n.to === '/'} className={({ isActive }) => `block rounded-xl px-4 py-3 text-lg font-medium ${isActive ? 'bg-amber-500/10 text-amber-400' : 'text-slate-200'}`}>{n.label}</NavLink>
+                  <NavLink to={n.to} end={n.to === '/'} className={({ isActive }) => `block rounded-xl px-4 py-3 text-lg font-medium ${isActive ? 'bg-brand-500/10 text-brand-400' : 'text-slate-200'}`}>{n.label}</NavLink>
                   {n.children && (
                     <div className="ml-4 border-l border-white/10 pl-3">
-                      {n.children.map((c) => <Link key={c.to + c.label} to={c.to} className="block px-3 py-2 text-sm text-slate-400 hover:text-amber-400">{c.label}</Link>)}
+                      {n.children.map((c) => <Link key={c.to + c.label} to={c.to} className="block px-3 py-2 text-sm text-slate-400 hover:text-brand-400">{c.label}</Link>)}
                     </div>
                   )}
                 </motion.div>
@@ -192,15 +192,15 @@ function Footer() {
   ]
   return (
     <footer className="relative overflow-hidden border-t border-white/5 bg-ink-950">
-      <div className="absolute -bottom-40 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full bg-amber-500/10 blur-[120px]" />
+      <div className="absolute -bottom-40 left-1/2 h-80 w-[900px] -translate-x-1/2 rounded-full bg-brand-500/10 blur-[120px]" />
       <div className="container-x relative pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_repeat(3,1fr)_1.2fr]">
           <div>
-            <Logo />
+            <Link to="/" aria-label="StepStones Solutions home"><img src="/brand/logo-light.png" alt="StepStones Solutions — Software, Digital Marketing, Real Growth" className="w-64 max-w-full" /></Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-slate-400">We craft digital experiences that transform businesses and drive measurable growth.</p>
             <div className="mt-6 flex gap-2">
               {SOCIAL.map((I, i) => (
-                <a key={i} href="#" aria-label="Social link" className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-slate-400 transition hover:-translate-y-1 hover:border-amber-500 hover:text-amber-400"><I className="h-4 w-4" /></a>
+                <a key={i} href="#" aria-label="Social link" className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-slate-400 transition hover:-translate-y-1 hover:border-brand-500 hover:text-brand-400"><I className="h-4 w-4" /></a>
               ))}
             </div>
           </div>
@@ -208,27 +208,27 @@ function Footer() {
             <div key={c.title}>
               <h4 className="mb-5 text-sm font-semibold uppercase tracking-widest text-white">{c.title}</h4>
               <ul className="space-y-3">
-                {c.links.map(([l, to]) => <li key={to + l}><Link to={to} className="text-sm text-slate-400 transition hover:pl-1 hover:text-amber-400">{l}</Link></li>)}
+                {c.links.map(([l, to]) => <li key={to + l}><Link to={to} className="text-sm text-slate-400 transition hover:pl-1 hover:text-brand-400">{l}</Link></li>)}
               </ul>
             </div>
           ))}
           <div>
             <h4 className="mb-5 text-sm font-semibold uppercase tracking-widest text-white">Contact</h4>
             <ul className="space-y-3 text-sm text-slate-400">
-              <li><a href={`mailto:${CONTACT.salesEmail}`} className="flex items-center gap-2 hover:text-amber-400"><Mail className="h-4 w-4 text-amber-500" />{CONTACT.salesEmail}</a></li>
-              <li><a href={`mailto:${CONTACT.email}`} className="flex items-center gap-2 hover:text-amber-400"><Mail className="h-4 w-4 text-amber-500" />{CONTACT.email}</a></li>
-              <li><a href={`tel:+${CONTACT.phoneRaw}`} className="flex items-center gap-2 hover:text-amber-400"><Phone className="h-4 w-4 text-amber-500" />{CONTACT.phone}</a></li>
-              <li className="flex items-center gap-2"><MapPin className="h-4 w-4 text-amber-500" />{CONTACT.city}</li>
+              <li><a href={`mailto:${CONTACT.salesEmail}`} className="flex items-center gap-2 hover:text-brand-400"><Mail className="h-4 w-4 text-brand-500" />{CONTACT.salesEmail}</a></li>
+              <li><a href={`mailto:${CONTACT.email}`} className="flex items-center gap-2 hover:text-brand-400"><Mail className="h-4 w-4 text-brand-500" />{CONTACT.email}</a></li>
+              <li><a href={`tel:+${CONTACT.phoneRaw}`} className="flex items-center gap-2 hover:text-brand-400"><Phone className="h-4 w-4 text-brand-500" />{CONTACT.phone}</a></li>
+              <li className="flex items-center gap-2"><MapPin className="h-4 w-4 text-brand-500" />{CONTACT.city}</li>
             </ul>
           </div>
         </div>
-        <p className="pointer-events-none mt-16 select-none text-center font-display text-[18vw] font-bold leading-none tracking-tighter text-white/[0.03]">STEPSTONES</p>
+        <p className="pointer-events-none mt-16 select-none text-center font-display text-[13vw] font-black leading-none tracking-tighter bg-gradient-to-r from-brand-600/[0.07] via-brand-500/[0.05] to-brand-400/[0.07] bg-clip-text text-transparent">STEPSTONES</p>
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/5 py-8 text-sm text-slate-500 sm:flex-row">
           <p>{CONTACT.company} © {new Date().getFullYear()}. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link to="/privacy-policy" className="hover:text-amber-400">Privacy Policy</Link>
-            <Link to="/terms-of-service" className="hover:text-amber-400">Terms of Service</Link>
-            <Link to="/contact" className="hover:text-amber-400">Contact Us</Link>
+            <Link to="/privacy-policy" className="hover:text-brand-400">Privacy Policy</Link>
+            <Link to="/terms-of-service" className="hover:text-brand-400">Terms of Service</Link>
+            <Link to="/contact" className="hover:text-brand-400">Contact Us</Link>
           </div>
         </div>
       </div>
@@ -247,13 +247,13 @@ function FloatingActions() {
     <div className="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-3">
       <AnimatePresence>
         {show && (
-          <motion.button initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} onClick={() => (lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: 'smooth' }))} className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-ink-800/80 text-slate-300 backdrop-blur hover:text-amber-400" aria-label="Back to top">
+          <motion.button initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} onClick={() => (lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: 'smooth' }))} className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-ink-800/80 text-slate-300 backdrop-blur hover:text-brand-400" aria-label="Back to top">
             <ArrowUp className="h-5 w-5" />
           </motion.button>
         )}
       </AnimatePresence>
-      <a href={whatsappUrl("Hi Stepstones, I'd like to know more about your services.")} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" className="relative grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-ink-950 shadow-[0_10px_30px_-5px_rgba(245,159,10,0.7)] transition hover:scale-110">
-        <span className="absolute inset-0 animate-ping rounded-full bg-amber-500/40" />
+      <a href={whatsappUrl("Hi StepStones, I'd like to know more about your services.")} target="_blank" rel="noopener" aria-label="Chat on WhatsApp" className="bg-brand-gradient relative grid h-14 w-14 place-items-center rounded-full text-white shadow-[0_10px_30px_-5px_rgba(14,165,233,0.7)] transition hover:scale-110">
+        <span className="absolute inset-0 animate-ping rounded-full bg-brand-400/40" />
         <MessageCircle className="relative h-6 w-6" />
       </a>
     </div>

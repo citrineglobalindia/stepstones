@@ -12,7 +12,7 @@ export type Lead = { name: string; phone: string; email: string; service: string
 /** No backend: a lead is handed to WhatsApp (primary) or the visitor's mail app. */
 export function leadText(l: Lead) {
   return [
-    'Hi Stepstones, I would like to discuss a project.',
+    'Hi StepStones, I would like to discuss a project.',
     `Name: ${l.name}`,
     `Phone: ${l.phone}`,
     `Email: ${l.email}`,
@@ -40,13 +40,13 @@ export function LeadForm({ defaultService = '', onDone, dark = false }: { defaul
     onDone && setTimeout(onDone, 2500)
   }
   const input = dark
-    ? 'w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-slate-500 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20'
-    : 'w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20'
+    ? 'w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white placeholder:text-slate-500 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20'
+    : 'w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 placeholder:text-slate-400 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20'
   const label = dark ? 'mb-1.5 block text-sm font-medium text-slate-300' : 'mb-1.5 block text-sm font-medium text-slate-700'
   if (sent)
     return (
       <div className="py-10 text-center">
-        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-3xl text-ink-950">✓</motion.div>
+        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-600 text-3xl text-white">✓</motion.div>
         <p className={`mt-5 text-xl font-semibold ${dark ? 'text-white' : 'text-slate-900'}`}>Thank you!</p>
         <p className={dark ? 'mt-2 text-slate-400' : 'mt-2 text-slate-500'}>Send the pre-filled message and our experts will reach out shortly.</p>
       </div>
@@ -54,21 +54,21 @@ export function LeadForm({ defaultService = '', onDone, dark = false }: { defaul
   return (
     <form onSubmit={(e: FormEvent<HTMLFormElement>) => { e.preventDefault(); submit(e.currentTarget, 'wa') }} className="space-y-4" noValidate>
       <div>
-        <label className={label}>Full Name <span className="text-amber-500">*</span></label>
+        <label className={label}>Full Name <span className="text-brand-500">*</span></label>
         <input name="name" className={input} placeholder="Enter your full name" autoComplete="name" />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className={label}>Mobile Number <span className="text-amber-500">*</span></label>
+          <label className={label}>Mobile Number <span className="text-brand-500">*</span></label>
           <input name="phone" inputMode="tel" className={input} placeholder="10-digit mobile number" autoComplete="tel" />
         </div>
         <div>
-          <label className={label}>Email ID <span className="text-amber-500">*</span></label>
+          <label className={label}>Email ID <span className="text-brand-500">*</span></label>
           <input name="email" type="email" className={input} placeholder="you@company.com" autoComplete="email" />
         </div>
       </div>
       <div>
-        <label className={label}>Service Required <span className="text-amber-500">*</span></label>
+        <label className={label}>Service Required <span className="text-brand-500">*</span></label>
         <select name="service" defaultValue={defaultService} className={input}>
           <option value="" disabled>Select a service</option>
           {SERVICE_OPTIONS.map((s) => <option key={s}>{s}</option>)}
@@ -85,12 +85,12 @@ export function LeadForm({ defaultService = '', onDone, dark = false }: { defaul
       <button
         type="button"
         onClick={(e) => submit(e.currentTarget.form!, 'mail')}
-        className={`flex w-full items-center justify-center gap-2 text-sm font-medium ${dark ? 'text-slate-400 hover:text-amber-400' : 'text-slate-500 hover:text-amber-600'}`}
+        className={`flex w-full items-center justify-center gap-2 text-sm font-medium ${dark ? 'text-slate-400 hover:text-brand-400' : 'text-slate-500 hover:text-brand-600'}`}
       >
         <Mail className="h-4 w-4" /> or send by email
       </button>
       <p className={`text-center text-xs ${dark ? 'text-slate-500' : 'text-slate-400'}`}>
-        By submitting, you agree to our <a href="/privacy-policy" className="text-amber-500 hover:underline">Privacy Policy</a> and consent to being contacted.
+        By submitting, you agree to our <a href="/privacy-policy" className="text-brand-500 hover:underline">Privacy Policy</a> and consent to being contacted.
       </p>
     </form>
   )
@@ -128,12 +128,12 @@ export function LeadProvider({ children }: { children: ReactNode }) {
               transition={{ type: 'spring', damping: 22, stiffness: 260 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600" />
+              <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand-400 via-brand-500 to-brand-600" />
               <button onClick={() => setOpen(false)} className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-slate-100 text-slate-500 transition hover:rotate-90 hover:bg-slate-200" aria-label="Close">
                 <X className="h-4 w-4" />
               </button>
               <h3 className="text-center font-display text-3xl font-bold text-slate-900">
-                Let's Build Something <span className="block bg-gradient-to-r from-amber-500 to-amber-600 bg-clip-text text-transparent">Amazing Together</span>
+                Let's Build Something <span className="block bg-gradient-to-r from-brand-500 to-brand-600 bg-clip-text text-transparent">Amazing Together</span>
               </h3>
               <p className="mb-6 mt-2 text-center text-slate-500">Share your details and our experts will reach out shortly.</p>
               <LeadForm key={service} defaultService={service} onDone={() => setOpen(false)} />

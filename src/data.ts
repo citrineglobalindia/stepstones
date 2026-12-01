@@ -6,7 +6,7 @@ import {
 } from 'lucide-react'
 
 export const CONTACT = {
-  company: 'Stepstones Technologies',
+  company: 'StepStones Solutions',
   salesEmail: 'Sales@stepstones.com',
   email: 'contact@stepstones.com',
   phone: '+91 7259809889',
@@ -266,7 +266,7 @@ export const TEAM = [
 ]
 
 export const CASE_STUDIES = [
-  { slug: 'techflow', category: 'Web Development', client: 'TechFlow Inc.', year: '2024', title: 'TechFlow SaaS Platform', text: 'Complete redesign and rebuild of a B2B SaaS platform.', metrics: [['200%', 'Engagement'], ['45%', 'Less churn'], ['3x', 'Faster loads']], hue: 'from-amber-500/30 to-orange-700/10' },
+  { slug: 'techflow', category: 'Web Development', client: 'TechFlow Inc.', year: '2024', title: 'TechFlow SaaS Platform', text: 'Complete redesign and rebuild of a B2B SaaS platform.', metrics: [['200%', 'Engagement'], ['45%', 'Less churn'], ['3x', 'Faster loads']], hue: 'from-brand-500/30 to-orange-700/10' },
   { slug: 'greenlife', category: 'Digital Marketing', client: 'GreenLife Organics', year: '2024', title: 'GreenLife E-Commerce', text: 'A campaign that tripled online sales within six months.', metrics: [['3x', 'Online sales'], ['500%', 'Organic traffic'], ['150K', 'New followers']], hue: 'from-emerald-500/25 to-teal-700/10' },
   { slug: 'finova', category: 'Software Development', client: 'Finova Solutions', year: '2023', title: 'Finova Banking App', text: 'Secure mobile banking used by 500K+ people.', metrics: [['500K+', 'Active users'], ['4.8', 'Store rating'], ['99.9%', 'Uptime']], hue: 'from-sky-500/25 to-indigo-700/10' },
   { slug: 'nextgen', category: 'Branding', client: 'NextGen Dynamics', year: '2023', title: 'NextGen Rebrand', text: 'A full brand transformation for entering new markets.', metrics: [['40%', 'More enterprise leads'], ['2x', 'Recognition'], ['60%', 'Better perception']], hue: 'from-fuchsia-500/25 to-purple-700/10' },
@@ -291,7 +291,7 @@ export const JOBS = [
 
 // TODO(owner): replace with real client testimonials before going to production.
 export const TESTIMONIALS = [
-  { quote: 'Stepstones transformed our digital presence completely. Their team understood our vision and delivered beyond expectations.', name: 'Sarah Johnson', role: 'CEO, TechFlow Inc.' },
+  { quote: 'StepStones transformed our digital presence completely. Their team understood our vision and delivered beyond expectations.', name: 'Sarah Johnson', role: 'CEO, TechFlow Inc.' },
 ]
 
 export const CLIENTS = ['TechFlow', 'GreenLife', 'Finova', 'NextGen', 'CloudBase']
