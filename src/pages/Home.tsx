@@ -242,7 +242,7 @@ function Journey() {
                 alt=""
                 className="absolute z-10 h-14 w-14 -translate-x-1/2 drop-shadow-[0_10px_25px_rgba(14,165,233,0.7)] sm:h-20 sm:w-20"
                 initial={false}
-                animate={{ left: `${((active + 0.5) / n) * 100}%`, bottom: `calc(${stepH(active)}% + 4px)`, rotate: [0, -12, 0] }}
+                animate={{ left: `${((active + 0.5) / n) * 100}%`, bottom: `calc(${stepH(active)}% + 22px)`, rotate: [0, -12, 0] }}
                 transition={{ type: 'spring', stiffness: 140, damping: 14, rotate: { duration: 0.5 } }}
               />
             </div>
