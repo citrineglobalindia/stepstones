@@ -222,7 +222,7 @@ function Footer() {
             </ul>
           </div>
         </div>
-        <p className="pointer-events-none mt-16 select-none text-center font-display text-[13vw] font-black leading-none tracking-tighter bg-gradient-to-r from-brand-600/[0.07] via-brand-500/[0.05] to-brand-400/[0.07] bg-clip-text text-transparent">STEPSTONES</p>
+        <p aria-hidden className="footer-shine pointer-events-none mt-16 select-none text-center font-display text-[13.5vw] font-black leading-[1.1] tracking-tight xl:text-[11.5rem]">StepStones</p>
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/5 py-8 text-sm text-slate-500 sm:flex-row">
           <p>{CONTACT.company} © {new Date().getFullYear()}. All rights reserved.</p>
           <div className="flex gap-6">

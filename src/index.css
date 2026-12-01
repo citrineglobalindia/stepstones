@@ -30,6 +30,19 @@
   .btn-primary { @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-brand-gradient bg-[length:200%_100%] bg-left px-6 py-3 font-semibold text-white shadow-[0_10px_40px_-10px_rgba(14,165,233,0.7)] transition-all duration-500 hover:bg-right hover:shadow-[0_10px_50px_-5px_rgba(46,230,192,0.6)]; }
   .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 font-semibold text-white backdrop-blur transition hover:border-brand-500/60 hover:text-brand-400; }
   .card { @apply rounded-2xl border border-white/[0.07] bg-gradient-to-b from-white/[0.05] to-white/[0.01] backdrop-blur-sm; }
+  /* Big footer wordmark: faint brand gradient with a bright light sweep moving across it. */
+  .footer-shine {
+    background-image:
+      linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.9) 48%, rgba(46,230,192,0.95) 50%, rgba(255,255,255,0.9) 52%, transparent 60%),
+      linear-gradient(90deg, rgba(36,83,255,0.22), rgba(14,165,233,0.2), rgba(46,230,192,0.22));
+    background-size: 250% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-text-stroke: 1px rgba(46,230,192,0.12);
+    filter: drop-shadow(0 0 30px rgba(14,165,233,0.15));
+    animation: footer-sweep 5s ease-in-out infinite;
+  }
+  @keyframes footer-sweep { 0% { background-position: 160% 0, 0 0; } 60%, 100% { background-position: -60% 0, 0 0; } }
   .grid-bg {
     background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
     background-size: 64px 64px;
