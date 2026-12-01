@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, Code2, Megaphone, TrendingUp, Play, Quote, Mail, Phone, MapPin, Check, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Code2, Megaphone, TrendingUp, Play, Quote, Star, Mail, Phone, MapPin, Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import HeroCanvas from '../components/HeroCanvas'
-import { CountUp, Magnetic, Marquee, Reveal, SectionHeading, SplitText, TiltCard } from '../components/ui'
+import { CountUp, Initials, Magnetic, Marquee, Reveal, SectionHeading, SplitText, TiltCard } from '../components/ui'
 import { useLead } from '../components/lead'
 import heroBg from '../assets/hero-bg.jpg'
-import { CASE_STUDIES, CLIENTS, CONTACT, HOME_SERVICES, STAGES, TESTIMONIALS, VALUES } from '../data'
+import { CASE_STUDIES, CLIENTS, CONTACT, HOME_SERVICES, STAGES, STATS_FALLBACK, TESTIMONIALS_FALLBACK, VALUES } from '../data'
+import { usePublicContent } from '../lib/supabase'
 
 const WORDS = ['DIGITAL', 'CREATIVE', 'SCALABLE', 'SMARTER', 'INNOVATIVE', 'MEASURABLE']
 // Size the rotating word so the longest one fits the viewport (Montserrat caps run ~0.8em wide).
@@ -286,6 +287,7 @@ function Services() {
 }
 
 function StatsBand() {
+  const stats = usePublicContent('website_stats', STATS_FALLBACK)
   return (
     <section className="relative overflow-hidden border-y border-white/5 bg-ink-950 py-16">
       <Marquee speed={40}>
@@ -296,7 +298,7 @@ function StatsBand() {
         ))}
       </Marquee>
       <div className="container-x mt-16 grid grid-cols-2 gap-8 lg:grid-cols-4">
-        {[['1,350+', 'Campaigns Run'], ['43+', 'Happy Clients'], ['4,400+', 'Content Pieces'], ['25,000+', 'Leads Generated']].map(([v, l], k) => (
+        {stats.map(({ value: v, label: l }, k) => (
           <Reveal key={l} delay={k * 0.1} className="text-center">
             <CountUp value={v} className="text-shine font-display text-[clamp(2rem,9vw,3rem)] font-extrabold lg:text-5xl xl:text-6xl" />
             <p className="mt-2 text-sm uppercase tracking-widest text-slate-500">{l}</p>
@@ -340,8 +342,14 @@ function Work() {
 
 function Testimonials() {
   const [i, setI] = useState(0)
-  const t = TESTIMONIALS[i]
-  const n = TESTIMONIALS.length
+  const items = usePublicContent('website_testimonials', TESTIMONIALS_FALLBACK)
+  const n = items.length
+  const t = items[Math.min(i, n - 1)]
+  useEffect(() => {
+    if (n < 2) return
+    const id = setInterval(() => setI((v) => (v + 1) % n), 7000)
+    return () => clearInterval(id)
+  }, [n])
   return (
     <section className="relative py-28">
       <div className="container-x">
@@ -353,8 +361,16 @@ function Testimonials() {
             <AnimatePresence mode="wait">
               <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="relative">
                 <p className="mt-8 font-display text-2xl leading-relaxed text-white sm:text-3xl">"{t.quote}"</p>
-                <p className="mt-8 font-semibold text-brand-400">{t.name}</p>
-                <p className="text-sm text-slate-400">{t.role}</p>
+                <div className="mt-6 flex justify-center gap-1 text-brand-400" aria-label={`${t.rating} out of 5`}>
+                  {Array.from({ length: 5 }, (_, k) => <Star key={k} className={`h-4 w-4 ${k < t.rating ? 'fill-current' : 'opacity-25'}`} />)}
+                </div>
+                <div className="mt-5 flex items-center justify-center gap-3">
+                  {t.photo_url ? <img src={t.photo_url} alt="" className="h-12 w-12 rounded-full object-cover ring-2 ring-brand-500/40" /> : <Initials name={t.name} className="h-12 w-12 text-sm" />}
+                  <div className="text-left">
+                    <p className="font-semibold text-brand-400">{t.name}</p>
+                    <p className="text-sm text-slate-400">{t.role}</p>
+                  </div>
+                </div>
               </motion.div>
             </AnimatePresence>
             {n > 1 && (

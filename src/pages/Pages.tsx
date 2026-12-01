@@ -6,7 +6,8 @@ import { ArrowRight, ArrowUpRight, Check, Clock, Mail, MapPin, Phone, Briefcase,
 import { Accordion, CountUp, Initials, Magnetic, Marquee, PageHero, Reveal, SectionHeading, TiltCard } from '../components/ui'
 import { LeadForm, useLead } from '../components/lead'
 import { CTA } from './Home'
-import { ABOUT_VALUES, BLOG, CASE_STUDIES, CONTACT, CONTACT_FAQS, JOBS, SERVICES, TEAM, TIMELINE } from '../data'
+import { ABOUT_VALUES, BLOG, CASE_STUDIES, CONTACT, CONTACT_FAQS, JOBS, SERVICES, TEAM_FALLBACK, TIMELINE } from '../data'
+import { usePublicContent } from '../lib/supabase'
 
 function CtaBlock({ title, accent, text, primary = "Get Free Consultation", secondary }: { title: string; accent: string; text?: string; primary?: string; secondary?: [string, string] }) {
   const lead = useLead()
@@ -97,20 +98,28 @@ export function About() {
 
 /* ---------------- Team ---------------- */
 export function Team() {
+  const team = usePublicContent('website_team', TEAM_FALLBACK)
   return (
     <>
       <PageHero eyebrow="Our Team" title="Meet the" accent="Experts" text="A diverse team of passionate professionals who love building great digital products." />
       <section className="container-x grid gap-6 pb-24 sm:grid-cols-2 lg:grid-cols-4">
-        {TEAM.map((m, k) => (
+        {team.map((m, k) => (
           <Reveal key={m.name} delay={(k % 4) * 0.08}>
             <TiltCard className="h-full p-8 text-center">
               <div className="relative mx-auto h-28 w-28">
                 <div className="absolute inset-0 animate-spinslow rounded-full border border-dashed border-brand-500/40" />
-                <Initials name={m.name} className="absolute inset-2 text-3xl" />
+                {m.photo_url ? (
+                  <img src={m.photo_url} alt={m.name} loading="lazy" className="absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)] rounded-full object-cover ring-2 ring-brand-500/40 transition duration-500 group-hover:scale-105" />
+                ) : (
+                  <Initials name={m.name} className="absolute inset-2 text-3xl" />
+                )}
               </div>
               <h3 className="mt-6 text-xl font-semibold">{m.name}</h3>
               <p className="text-sm font-medium text-brand-400">{m.role}</p>
               <p className="mt-3 text-sm text-slate-400">{m.bio}</p>
+              {m.linkedin_url && (
+                <a href={m.linkedin_url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-400 hover:text-brand-300">LinkedIn <ArrowUpRight className="h-3.5 w-3.5" /></a>
+              )}
             </TiltCard>
           </Reveal>
         ))}

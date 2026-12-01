@@ -4,6 +4,7 @@ import {
   LineChart, RefreshCw, Award, Crosshair, Layers, Cloud, Wrench, Compass, Heart, Sparkles,
   Handshake, Gem, type LucideIcon,
 } from 'lucide-react'
+import type { Stat, TeamMember, Testimonial } from './lib/supabase'
 
 export const CONTACT = {
   company: 'StepStones Solutions',
@@ -254,15 +255,16 @@ export const TIMELINE = [
   { year: '2024', title: 'Award Recognition', text: 'Multiple industry awards for excellence.' },
 ]
 
-export const TEAM = [
-  { name: 'Alexandra Chen', role: 'CEO & Founder', bio: '15+ years leading digital innovation.' },
-  { name: 'Marcus Williams', role: 'Creative Director', bio: 'Award-winning designer crafting visual brand experiences.' },
-  { name: 'Sarah Johnson', role: 'Head of Strategy', bio: 'Data-driven strategist focused on measurable results.' },
-  { name: 'David Park', role: 'Lead Developer', bio: 'Full-stack expert in scalable, high-performance apps.' },
-  { name: 'Emily Rodriguez', role: 'Marketing Manager', bio: 'SEO, PPC and content strategy specialist.' },
-  { name: 'James Liu', role: 'UX Lead', bio: 'Champion of user-centred design.' },
-  { name: 'Maria Santos', role: 'Project Manager', bio: 'Certified PMP who keeps every launch on track.' },
-  { name: 'Robert Kim', role: 'Brand Strategist', bio: 'Brand identity and storytelling expert.' },
+// Fallback content: shown if the website database (Supabase, edited at /admin) can't be reached.
+export const TEAM_FALLBACK: TeamMember[] = [
+  { id: 't266', name: 'Alexandra Chen', role: 'CEO & Founder', bio: '15+ years leading digital innovation.', photo_url: null, linkedin_url: null, sort_order: 0, visible: true },
+  { id: 't6397', name: 'Marcus Williams', role: 'Creative Director', bio: 'Award-winning designer crafting visual brand experiences.', photo_url: null, linkedin_url: null, sort_order: 0, visible: true },
+  { id: 't2404', name: 'Sarah Johnson', role: 'Head of Strategy', bio: 'Data-driven strategist focused on measurable results.', photo_url: null, linkedin_url: null, sort_order: 0, visible: true },
+  { id: 't4434', name: 'David Park', role: 'Lead Developer', bio: 'Full-stack expert in scalable, high-performance apps.', photo_url: null, linkedin_url: null, sort_order: 0, visible: true },
+  { id: 't6804', name: 'Emily Rodriguez', role: 'Marketing Manager', bio: 'SEO, PPC and content strategy specialist.', photo_url: null, linkedin_url: null, sort_order: 0, visible: true },
+  { id: 't498', name: 'James Liu', role: 'UX Lead', bio: 'Champion of user-centred design.', photo_url: null, linkedin_url: null, sort_order: 0, visible: true },
+  { id: 't1631', name: 'Maria Santos', role: 'Project Manager', bio: 'Certified PMP who keeps every launch on track.', photo_url: null, linkedin_url: null, sort_order: 0, visible: true },
+  { id: 't4191', name: 'Robert Kim', role: 'Brand Strategist', bio: 'Brand identity and storytelling expert.', photo_url: null, linkedin_url: null, sort_order: 0, visible: true },
 ]
 
 export const CASE_STUDIES = [
@@ -289,9 +291,15 @@ export const JOBS = [
   { title: 'Project Manager', dept: 'Operations', location: 'Bangalore, India', type: 'Full-time' },
 ]
 
-// TODO(owner): replace with real client testimonials before going to production.
-export const TESTIMONIALS = [
-  { quote: 'StepStones transformed our digital presence completely. Their team understood our vision and delivered beyond expectations.', name: 'Sarah Johnson', role: 'CEO, TechFlow Inc.' },
+export const TESTIMONIALS_FALLBACK: Testimonial[] = [
+  { id: 'q1', quote: 'StepStones transformed our digital presence completely. Their team understood our vision and delivered beyond expectations.', name: 'Sarah Johnson', role: 'CEO, TechFlow Inc.', photo_url: null, rating: 5, sort_order: 1, visible: true },
+]
+
+export const STATS_FALLBACK: Stat[] = [
+  { id: 's1', value: '1,350+', label: 'Campaigns Run', sort_order: 1, visible: true },
+  { id: 's2', value: '43+', label: 'Happy Clients', sort_order: 2, visible: true },
+  { id: 's3', value: '4,400+', label: 'Content Pieces', sort_order: 3, visible: true },
+  { id: 's4', value: '25,000+', label: 'Leads Generated', sort_order: 4, visible: true },
 ]
 
 export const CLIENTS = ['TechFlow', 'GreenLife', 'Finova', 'NextGen', 'CloudBase']

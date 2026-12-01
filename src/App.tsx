@@ -1,11 +1,15 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import { About, Blog, BlogPost, Careers, CaseStudies, Contact, Legal, NotFound, ServiceDetail, Services, Team } from './pages/Pages'
 
+const Admin = lazy(() => import('./admin/Admin'))
+
 export default function App() {
   return (
     <Routes>
+      <Route path="admin" element={<Suspense fallback={<div className="min-h-screen bg-ink-900" />}><Admin /></Suspense>} />
       <Route element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
