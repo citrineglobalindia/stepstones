@@ -74,16 +74,17 @@ export function SectionHeading({ eyebrow, title, accent, text, center = true }: 
 export function CountUp({ value, className = '' }: { value: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true })
-  const m = value.match(/^([^\d]*)([\d.]+)(.*)$/)
+  const m = value.match(/^([^\d]*)([\d.,]+)(.*)$/)
   const [display, setDisplay] = useState(m ? `${m[1]}0${m[3]}` : value)
   useEffect(() => {
     if (!inView || !m) return
-    const target = parseFloat(m[2])
-    const decimals = (m[2].split('.')[1] || '').length
+    const grouped = m[2].includes(',')
+    const target = parseFloat(m[2].replace(/,/g, ''))
+    const decimals = (m[2].replace(/,/g, '').split('.')[1] || '').length
     const c = animate(0, target, {
       duration: 2,
       ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => setDisplay(`${m[1]}${v.toFixed(decimals)}${m[3]}`),
+      onUpdate: (v) => setDisplay(`${m[1]}${grouped ? Math.round(v).toLocaleString('en-IN') : v.toFixed(decimals)}${m[3]}`),
     })
     return () => c.stop()
     // eslint-disable-next-line react-hooks/exhaustive-deps

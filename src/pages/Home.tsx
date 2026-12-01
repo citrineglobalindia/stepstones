@@ -296,9 +296,9 @@ function StatsBand() {
         ))}
       </Marquee>
       <div className="container-x mt-16 grid grid-cols-2 gap-8 lg:grid-cols-4">
-        {[['500+', 'Projects Delivered'], ['200+', 'Happy Clients'], ['15+', 'Countries Served'], ['99%', 'Client Retention']].map(([v, l], k) => (
+        {[['1,350+', 'Campaigns Run'], ['43+', 'Happy Clients'], ['4,400+', 'Content Pieces'], ['25,000+', 'Leads Generated']].map(([v, l], k) => (
           <Reveal key={l} delay={k * 0.1} className="text-center">
-            <CountUp value={v} className="text-shine font-display text-5xl font-bold sm:text-6xl" />
+            <CountUp value={v} className="text-shine font-display text-[clamp(2rem,9vw,3rem)] font-extrabold lg:text-5xl xl:text-6xl" />
             <p className="mt-2 text-sm uppercase tracking-widest text-slate-500">{l}</p>
           </Reveal>
         ))}
