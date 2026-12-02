@@ -1,32 +1,25 @@
-# React + TypeScript + Vite
+# StepStones Solutions — website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Source for **[stepstones.in](https://stepstones.in)**: Software · Digital Marketing · Real Growth.
 
-Currently, two official plugins are available:
+Built with Vite, React, TypeScript, Tailwind CSS, Framer Motion and Lenis. Hosted on Vercel.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run locally
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Deploy
+
+```bash
+npm run build
+vercel deploy --prod
+```
+
+## Content
+
+- Most page copy (services, case studies, blog list, jobs, FAQs) lives in `src/data.ts`.
+- Team, testimonials and homepage stats are edited at **/admin** and stored in Supabase; see `supabase/README.md`. The `*_FALLBACK` arrays in `src/data.ts` are shown if the database can't be reached.
+- Brand assets (logo variants, favicon, share image) are in `public/brand/`, cut from `brand/logo-original.png`.
